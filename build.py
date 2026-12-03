@@ -26,8 +26,10 @@ def render(slug,body,description,cls='content-page'):
 def heading(title,desc,label='Yanbin (Tracy) Xu'):
  intro='<p class="lede">'+e(desc)+'</p>' if desc else ''
  return f'<div class="page-heading"><p class="eyebrow">{e(label)}</p><h1>{e(title)}</h1>{intro}</div>'
+def status_html(text):
+ return e(text).replace("Job-market paper", '<strong style="font-weight:600;color:#284c60">Job-market paper</strong>')
 def summary_card(q):
- return f'<article class="selected"><span class="area">{e(q["area"])}</span><h3><a href="research/#{q["id"]}">{e(q["title"])}</a></h3><p class="meta">{e(q["citation"])}</p></article>'
+ return f'<article class="selected"><span class="area">{e(q["area"])}</span><h3><a href="research/#{q["id"]}">{e(q["title"])}</a></h3><p class="meta">{status_html(q["citation"])}</p></article>'
 home=f'''<section class="hero"><div><p class="eyebrow">Economics · Institutions · Technology</p><h1>Yanbin <span>(Tracy)</span> Xu</h1><p class="role">{e(p['role'])}<br>{e(p['institute'])}, {e(p['university'])}</p><p class="bio">{e(p['bio'])}</p><p>{e(p['methods'])}</p><div class="actions"><a class="button" href="research/">Explore research →</a><a href="{e(p['cv_path'])}" download>Download CV (PDF)</a><a href="contact/">Contact</a></div></div><aside><img class="portrait" src="assets/portrait.jpeg" alt="Portrait of Yanbin (Tracy) Xu" width="768" height="1024"><p class="portrait-note">{e(p['education'])}</p></aside></section><section class="section-row"><h2>Research interests</h2><div><ul class="interests">{''.join('<li>'+e(x)+'</li>' for x in p['interests'])}</ul><p class="small-note">{e(p['ai_note'])}</p></div></section><section class="section-row"><h2>Selected research</h2><div>{''.join(summary_card(next(q for q in papers if q['id']==pid)) for pid in ['market-opening','contestability','migration'])}<a href="research/">All papers and policy research →</a></div></section>'''
 render('',home,p['bio'],'home')
 groups=['Peer-Reviewed Publications','Working Papers','Policy Research and Reports','Work in Progress']
@@ -40,7 +42,7 @@ for gid,group in zip(ids,groups):
  for q in [x for x in papers if x['category']==group]:
   research+=f'<article class="paper" id="{q["id"]}"><span class="area">{e(q["area"])}</span><h3>{e(q["title"])}</h3>'
   if q.get('authors'):research+=f'<p class="authors">{e(q["authors"])}</p>'
-  research+=f'<p class="meta">{e(q["citation"].split(' · ',1)[1] if q["citation"].startswith('With ') else q["citation"])}</p>'
+  research+=f'<p class="meta">{status_html(q["citation"].split(' · ',1)[1] if q["citation"].startswith('With ') else q["citation"])}</p>'
   if q.get('document_title'):research+=f'<p class="meta">Full report title: {e(q["document_title"])}</p>'
   research+='<div class="paper-links">'+''.join(f'<a href="{link(a["url"],"../")}">{e(a["label"])}</a>' for a in q['links'])+'</div>'
   summary=e(q['summary'])
