@@ -13,7 +13,9 @@ for f in ROOT.iterdir():
  if f.is_file() and f.suffix.lower() in ['.pdf','.png','.jpeg','.svg','.css']:
   shutil.copyfile(f,OUT/('files' if f.suffix.lower()=='.pdf' else 'assets')/f.name)
 def load(name):return json.loads((ROOT/f'{name}.json').read_text())
-p=load('profile');papers=load('papers');papers.sort(key=lambda q: ['electricity','market-opening','contestability','migration','digital-skills','classroom','dma-review','google-search','ds4ll','high-speed-rail','ai-economics'].index(q['id']));teach=load('teaching');service=load('service')
+p=load('profile')
+papers=[q for q in load('papers') if q.get('visible',True)]
+by_id={q['id']:q for q in papers};teach=load('teaching');service=load('service')
 base=Template((ROOT/'base.html').read_text())
 nav=[('','Home'),('research','Research'),('teaching','Teaching'),('service','Academic Service'),('contact','Contact')]
 site=os.environ.get('SITE_URL','https://yanbinxu.com').rstrip('/')
@@ -21,30 +23,61 @@ def link(url,prefix):return e(url if url.startswith(('https:','mailto:','#')) el
 def render(slug,body,description,cls='content-page'):
  prefix='../' if slug else './'; title=next(label for s,label in nav if s==slug)
  navigation=''.join(f'<a href="{prefix}{s+"/" if s else "index.html"}"'+(' aria-current="page"' if s==slug else '')+f'>{label}</a>' for s,label in nav)
- html=base.substitute(title=e(p['name']+(' | '+title if slug else ' | Economist')),description=e(description),canonical=e(site+'/'+(slug+'/' if slug else '')),prefix=prefix,navigation=navigation,body=body,pageclass=cls)
+ footer_contact='' if slug=='contact' else f'<a href="mailto:{e(p["email"])}">{e(p["email"])}</a>'
+ html=base.substitute(title=e(title+' | '+p['name'] if slug else p['name']+' | Economist'),description=e(description),canonical=e(site+'/'+(slug+'/' if slug else '')),prefix=prefix,navigation=navigation,body=body,pageclass=cls,footer_contact=footer_contact)
  dest=OUT/slug/'index.html';dest.parent.mkdir(exist_ok=True);dest.write_text(html)
-def heading(title,desc,label='Yanbin (Tracy) Xu'):
- intro='<p class="lede">'+e(desc)+'</p>' if desc else ''
- return f'<div class="page-heading"><p class="eyebrow">{e(label)}</p><h1>{e(title)}</h1>{intro}</div>'
+def heading(title,desc,label=''):
+ paragraphs=desc if isinstance(desc,list) else [desc]
+ intro=''.join(f'<p class="lede">{e(text)}</p>' for text in paragraphs if text)
+ eyebrow=f'<p class="eyebrow">{e(label)}</p>' if label else ''
+ return f'<div class="page-heading">{eyebrow}<h1>{e(title)}</h1>{intro}</div>'
 def status_html(text):
  return e(text).replace("Job-market paper", '<strong style="font-weight:600;color:#284c60">Job-market paper</strong>')
+OWNER_NAMES={'Yanbin Xu','Tracy Xu','Yanbin Tracy Xu','Yanbin (Tracy) Xu'}
+
+def project_credits(q):
+ # Preserve published order and roles in machine-readable credits, including solo work.
+ raw=q['authors']
+ contributors=raw.startswith('Contributors: ')
+ role='contributor' if contributors else 'author'
+ names=raw.removeprefix('Contributors: ').replace(', and ', ', ').split(', ')
+ metadata=''.join(f'<meta itemprop="{role}" content="{e(name)}">' for name in names)
+ others=[name for name in names if name not in OWNER_NAMES]
+ if not others:
+  return metadata
+ byline=' and '.join(others) if len(others)<=2 else ', '.join(others[:-1])+', and '+others[-1]
+ label='Other contributors: ' if contributors else 'with '
+ return metadata+f'<p class="authors">{label}{e(byline)}</p>'
+
+def project_meta(q):
+ citation=q['citation']
+ if citation.startswith('With '):
+  citation=citation.split(' · ',1)[1]
+ return project_credits(q)+f'<p class="meta">{status_html(citation)}</p>'
+
 def summary_card(q):
- return f'<article class="selected"><span class="area">{e(q["area"])}</span><h3><a href="research/#{q["id"]}">{e(q["title"])}</a></h3><p class="meta">{status_html(q["citation"])}</p></article>'
-home=f'''<section class="hero"><div><p class="eyebrow">Economics · Institutions · Technology</p><h1>Yanbin <span>(Tracy)</span> Xu</h1><p class="role">{e(p['role'])}<br>{e(p['institute'])}, {e(p['university'])}</p><p class="bio">{e(p['bio'])}</p><p>{e(p['methods'])}</p><div class="actions"><a class="button" href="research/">Explore research →</a><a href="{e(p['cv_path'])}" download>Download CV (PDF)</a><a href="contact/">Contact</a></div></div><aside><img class="portrait" src="assets/portrait.jpeg" alt="Portrait of Yanbin (Tracy) Xu" width="768" height="1024"><p class="portrait-note">{e(p['education'])}</p></aside></section><section class="section-row"><h2>Research interests</h2><div><ul class="interests">{''.join('<li>'+e(x)+'</li>' for x in p['interests'])}</ul><p class="small-note">{e(p['ai_note'])}</p></div></section><section class="section-row"><h2>Selected research</h2><div>{''.join(summary_card(next(q for q in papers if q['id']==pid)) for pid in ['market-opening','contestability','migration'])}<a href="research/">All papers and policy research →</a></div></section>'''
-render('',home,p['bio'],'home')
+ return f'<article class="selected" itemscope itemtype="https://schema.org/CreativeWork"><h3><a href="research/#{q["id"]}"><span itemprop="name">{e(q["title"])}</span></a></h3><p class="finding">{e(q["sentence"])}</p>{project_meta(q)}</article>'
+home=f'''<section class="hero"><div><p class="eyebrow">Productivity, technology, and economic development</p><h1>Yanbin <span>(Tracy)</span> Xu</h1><p class="role">{e(p['role'])}<br>{e(p['institute'])}, {e(p['university'])}</p><p class="bio">{e(p['bio'])}</p><p>{e(p['methods'])}</p><div class="actions"><a class="button" href="research/">Explore research →</a><a href="{e(p['cv_path'])}" download>Download CV (PDF)</a><a href="contact/">Contact</a></div></div><aside><img class="portrait" src="assets/portrait.jpeg" alt="Portrait of Yanbin (Tracy) Xu" width="768" height="1024"><p class="portrait-note">{e(p['education'])}</p></aside></section><section class="section-row"><h2>Selected research</h2><div>{''.join(summary_card(by_id[k]) for k in p['featured'] if k in by_id)}<a href="research/">All papers and policy research →</a></div></section>
+<section class="section-row"><h2>AI, trade, and economic development</h2><div><p>{e(p['agenda'])}</p><a href="research/#ai-economics">Explore the research agenda</a></div></section>'''
+render('',home,'Yanbin (Tracy) Xu studies productivity, technological change, and economic development across firms, regions, and countries.','home')
 groups=['Peer-Reviewed Publications','Working Papers','Policy Research and Reports','Work in Progress']
 ids=['publications','working-papers','policy','work-in-progress']
-research=heading('Research','','Papers & policy research')
-research+='<div class="research-intro">'+''.join('<p>'+e(paragraph)+'</p>' for paragraph in p['research_intro'])+'</div>'
-research+='<div class="research-layout"><aside class="section-nav" aria-label="Research sections"><p class="eyebrow">Browse by status</p>'+''.join(f'<a href="#{i}">{g}</a>' for i,g in zip(ids,groups))+'</aside><div>'
-for gid,group in zip(ids,groups):
- research+=f'<section class="research-group" id="{gid}"><h2 class="group-heading">{group}</h2>'
- for q in [x for x in papers if x['category']==group]:
-  research+=f'<article class="paper" id="{q["id"]}"><span class="area">{e(q["area"])}</span><h3>{e(q["title"])}</h3>'
-  if q.get('authors'):research+=f'<p class="authors">{e(q["authors"])}</p>'
-  research+=f'<p class="meta">{status_html(q["citation"].split(' · ',1)[1] if q["citation"].startswith('With ') else q["citation"])}</p>'
+research=heading('Research',p['research_intro'])
+agenda=by_id['ai-economics']
+research+='<div class="research-layout"><aside class="section-nav" aria-label="Research sections"><p class="eyebrow">Research themes</p>'
+for theme,label in zip(p['themes'],['Technology diffusion','Labor mobility','Market access']):
+ research+=f'<a href="#{theme["id"]}">{label}</a>'
+research+='<a href="#status">Browse by status ↓</a></aside><div>'
+research+=f'<article id="ai-economics" class="agenda" itemscope itemtype="https://schema.org/CreativeWork"><p class="eyebrow">{e(agenda["citation"].rstrip("."))}</p><h2 itemprop="name">{e(agenda["title"])}</h2>'
+research+=''.join('<p>'+e(t)+'</p>' for t in agenda['summary'].split('\n\n'))
+research+=f'{project_credits(agenda)}</article>'
+for theme in p['themes']:
+ research+=f'<section class="research-group" id="{theme["id"]}"><h2 class="group-heading">{e(theme["title"])}</h2><p class="question">{e(theme["question"])}</p>'
+ for q in [x for x in papers if x['area']==theme['title']]:
+  research+=f'<article class="paper" id="{q["id"]}" itemscope itemtype="https://schema.org/CreativeWork"><h3 itemprop="name">{e(q["title"])}</h3><p class="finding">{e(q["sentence"])}</p>'
+  research+=project_meta(q)
   if q.get('document_title'):research+=f'<p class="meta">Full report title: {e(q["document_title"])}</p>'
-  research+='<div class="paper-links">'+''.join(f'<a href="{link(a["url"],"../")}">{e(a["label"])}</a>' for a in q['links'])+'</div>'
+  if q['links']:research+='<div class="paper-links">'+''.join(f'<a href="{link(a["url"],"../")}">{e(a["label"])}</a>' for a in q['links'])+'</div>'
   summary=e(q['summary'])
   for phrase in q.get('summary_emphasis',[]):
    summary=summary.replace(e(phrase),'<strong>'+e(phrase)+'</strong>')
@@ -68,8 +101,16 @@ for gid,group in zip(ids,groups):
    f=q['figure'];caption=(e(f['caption_intro'])+'<br><br>' if f.get('caption_intro') else '')+e(f['caption']);research+=f'<details><summary>View research figure</summary><figure><img loading="lazy" src="../{e(f["path"])}" alt="{e(f["alt"])}"><figcaption>{caption}</figcaption></figure></details>'
   research+='</article>'
  research+='</section>'
-research+='</div></div>';render('research',research,'Publications, working papers, policy reports, and research in progress by Yanbin (Tracy) Xu.')
-t=heading('Teaching','Economics teaching at Georgetown University, with experience across international trade, macroeconomics, microeconomics, and econometrics.')+'<div class="narrow">'
+research+='<section id="status"><h2>Browse by status</h2>'
+for gid,group in zip(ids,groups):
+ research+=f'<h3 id="{gid}">{group}</h3><ul>'
+ for q in papers:
+  if q['category']==group:
+   research+=f'<li><a href="#{q["id"]}">{e(q["title"])}</a></li>'
+ research+='</ul>'
+research+='</section></div></div>'
+render('research',research,'Research on technology adoption, labor mobility, and innovation, with a developing agenda on AI and international trade.')
+t=heading('Teaching',p['teaching_intro'])+'<div class="narrow">'
 for role in ['Instructor','Teaching assistant']:
  t+=f'<section class="teaching-group"><h2>{"Instructor" if role=="Instructor" else "Teaching Assistant"}</h2>'
  for q in teach:
@@ -84,7 +125,7 @@ s+='</section><section class="service-group"><h2>Journal refereeing</h2>'+''.joi
 if service['presentations']:
  s+='<section class="service-group"><h2>Selected conference presentations and seminars</h2>'
  migration_talks=[q for q in service['presentations'] if q['group']=='Migration paper']
- s+='<h3>'+e(migration_talks[0]['title'])+'</h3>'
+ s+='<h3><a href="../research/#migration">'+e(migration_talks[0]['title'])+'</a></h3>'
  for q in migration_talks:s+=f'<div class="course"><span class="term">{e(q["date"])}</span><div>{e(q["event"])}</div></div>'
  s+='</section><section class="service-group"><h2>Other presentations</h2>'
  for q in service['presentations']:

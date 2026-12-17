@@ -4,8 +4,8 @@
     "title": "Why is household electricity uptake low in Sub-Saharan Africa?",
     "citation": "With Moussa P. Blimpo and Agnieszka Postepska · World Development, 133 (2020).",
     "category": "Peer-Reviewed Publications",
-    "area": "Infrastructure and Development",
-    "summary": "Expanding electricity infrastructure does not guarantee that households will connect.\n\nCombining household and community surveys from more than 30 Sub-Saharan African countries with qualitative fieldwork, we decompose the electricity-access deficit into supply- and demand-side constraints. Demand-side factors account for approximately 41% of the deficit overall, with particularly large contributions in urban areas. Beyond income levels, income regularity, housing quality, and complementary community infrastructure are important predictors of electricity uptake.\n\nThese findings suggest that expanding the grid alone may not achieve universal access. Electrification policies must also address household financing constraints, payment flexibility, and opportunities to use electricity productively.",
+    "area": "Technology Diffusion and Human Capital",
+    "summary": "Combining household and community surveys from more than 30 Sub-Saharan African countries with qualitative fieldwork, we decompose the electricity-access deficit into supply- and demand-side constraints. Demand-side factors account for approximately 41% of the deficit overall, with particularly large contributions in urban areas. Beyond income levels, income regularity, housing quality, and complementary community infrastructure are important predictors of electricity uptake.\n\nThese findings suggest that expanding the grid alone may not achieve universal access. Electrification policies must also address household financing constraints, payment flexibility, and opportunities to use electricity productively.",
     "links": [
       {
         "label": "Paper (PDF)",
@@ -14,9 +14,7 @@
     ],
     "source": "https://yanbinxu.com/research/",
     "authors": "Moussa P. Blimpo, Agnieszka Postepska, and Yanbin Xu",
-    "summary_emphasis": [
-      "Expanding electricity infrastructure does not guarantee that households will connect."
-    ],
+    "summary_emphasis": [],
     "summary_open": true,
     "highlight": {
       "type": "decomposition",
@@ -36,15 +34,38 @@
         ]
       ],
       "caption": "Source: Table 2. Rounded shares from the statistical decomposition of the electricity-access deficit: 41% in all areas, 78% in urban areas, and 35% in rural areas. These are shares attributed to demand-side constraints, not household connection rates or causal policy effects."
-    }
+    },
+    "sentence": "Across Sub-Saharan Africa, affordability and other barriers on the demand side help explain why households remain unconnected even where electricity is available."
+  },
+  {
+    "id": "ds4ll",
+    "title": "Digital Skills for Lifelong Learning in the Kyrgyz Republic",
+    "citation": "World Bank report, 2026.",
+    "category": "Policy Research and Reports",
+    "area": "Technology Diffusion and Human Capital",
+    "summary": "In a randomized trial across 212 schools in the Kyrgyz Republic, we evaluated training for informatics teachers. We compared teachers’ self-assessments with standardized digital skills assessments of more than 4,000 students in grades 5–7. The report examines how classroom time, connectivity, and access to devices may affect students’ opportunities to practice.",
+    "links": [
+      {
+        "label": "World Bank report",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453"
+      },
+      {
+        "label": "Report PDF",
+        "url": "https://documents.worldbank.org/curated/en/099100112142633453/pdf/IDU-37441a1b-47e2-4b9f-9a06-e7a83ad1ba6e.pdf"
+      }
+    ],
+    "source": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453",
+    "authors": "Yanbin Xu, Saurav Dev Bhatta, and Gulmira Sultanova",
+    "status_source": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453",
+    "sentence": "Teachers reported stronger digital skills after training, but the evaluation found no statistically detectable improvement in students’ digital skills during the study period."
   },
   {
     "id": "classroom",
     "title": "Technology in the Classroom and Learning in Secondary Schools",
     "citation": "With Moussa P. Blimpo, Ousman Gajigo, Solomon Owusu, and Ryoko Tomita · World Bank Policy Research Working Paper No. 9288 (2020).",
     "category": "Working Papers",
-    "area": "Human Capital and Digital Transformation",
-    "summary": "Can technology-assisted instruction improve learning outcomes in resource-constrained schools?\n\nWe evaluate a computer-assisted mathematics and science education program in The Gambia using administrative and survey data and a quasi-experimental design with matched comparison groups. Estimates from the national secondary-school certification examination indicate a 0.59-standard-deviation improvement in mathematics scores and a 15-percentage-point increase in the share of students achieving satisfactory grades in both mathematics and English—a requirement for university admission.\n\nThe gains are concentrated among students with stronger baseline academic performance, highlighting both the potential of technology-assisted instruction and the importance of ensuring that educational innovations benefit students across the achievement distribution.",
+    "area": "Technology Diffusion and Human Capital",
+    "summary": "We evaluate a computer-assisted mathematics and science education program in The Gambia using administrative and survey data and a quasi-experimental design with matched comparison groups. Estimates from the national secondary-school certification examination indicate a 0.59-standard-deviation improvement in mathematics scores and a 15-percentage-point increase in the share of students achieving satisfactory grades in both mathematics and English—a requirement for university admission.\n\nThe gains are concentrated among students with stronger baseline academic performance, highlighting both the potential of technology-assisted instruction and the importance of ensuring that educational innovations benefit students across the achievement distribution.",
     "links": [
       {
         "label": "Paper (PDF)",
@@ -53,9 +74,7 @@
     ],
     "source": "https://yanbinxu.com/research/",
     "authors": "Moussa P. Blimpo, Ousman Gajigo, Solomon Owusu, Ryoko Tomita, and Yanbin Xu",
-    "summary_emphasis": [
-      "Can technology-assisted instruction improve learning outcomes in resource-constrained schools?"
-    ],
+    "summary_emphasis": [],
     "summary_open": true,
     "highlight": {
       "type": "outcomes",
@@ -73,15 +92,67 @@
         ]
       ],
       "caption": "Estimates from a nonrandom, quasi-experimental evaluation with matched comparison groups in The Gambia. Outcomes are measured on the national secondary-school certification examination. Satisfactory grades in both subjects are required for university admission. The panels use different units and do not share a numeric axis."
-    }
+    },
+    "sentence": "In The Gambia, we study how technology-assisted instruction affects secondary school students’ learning."
+  },
+  {
+    "id": "digital-skills",
+    "title": "Digital Skills and Labor Market Demand in Central Asia",
+    "citation": "Work in progress.",
+    "category": "Work in Progress",
+    "area": "Technology Diffusion and Human Capital",
+    "summary": "This project examines how digital competencies relate to employment, wage premia, and skills mismatch in Central Asia, using employer surveys, wage data, and skills assessments.",
+    "links": [],
+    "source": "https://yanbinxu.com/research/",
+    "authors": "Yanbin (Tracy) Xu",
+    "status_source": "User clarification, 2 November 2026",
+    "sentence": "How closely do workers’ digital skills match employer demand in Central Asia, and how does that match relate to wages?",
+    "visible": false
+  },
+  {
+    "id": "migration",
+    "title": "Internal Migration Restrictions, Aggregate Productivity, and Spatial Growth",
+    "citation": "Working paper · Razin Prize (2025).",
+    "category": "Working Papers",
+    "area": "Labor Mobility and Spatial Growth",
+    "summary": "I develop a dynamic spatial general-equilibrium model that distinguishes China's hukou-related migration restrictions from conventional geographic mobility costs. The framework incorporates endogenous agglomeration-driven productivity and local amenities shaped by congestion and rent-financed public investment.\n\nCalibrated to Chinese prefecture-level data, the model shows how migration restrictions impede labor reallocation toward more productive regions and weaken long-run productivity growth. Counterfactual simulations suggest that full reform could raise consumption-equivalent welfare by approximately 53% over a century, although the gains vary considerably across regions and reform designs.\n\nThe central contribution is to demonstrate how institutional migration barriers affect not only the current allocation of labor but also the long-run evolution of productivity, public investment, and spatial inequality.",
+    "links": [
+      {
+        "label": "Paper (PDF)",
+        "url": "files/migration.pdf"
+      }
+    ],
+    "source": "https://yanbinxu.com/research/",
+    "figure": {
+      "path": "assets/migration.png",
+      "alt": "Figure: Who moves and who benefits? Simulated effects of hukou reform after 100 years",
+      "caption": "Figure: Who moves and who benefits? Simulated effects of hukou reform after 100 years"
+    },
+    "authors": "Yanbin Tracy Xu",
+    "summary_emphasis": [],
+    "summary_open": true,
+    "sentence": "My model of China’s hukou system shows how restrictions on moving to more productive regions can slow aggregate productivity growth."
+  },
+  {
+    "id": "high-speed-rail",
+    "title": "High-Speed Rail: Impacts on Mobility Costs and Spatial Reallocation",
+    "citation": "Work in progress.",
+    "category": "Work in Progress",
+    "area": "Labor Mobility and Spatial Growth",
+    "summary": "This project extends my spatial framework to study how reductions in transportation costs interact with institutional migration frictions. It examines how high-speed rail changes regional specialization, labor allocation, and productivity—and how those effects depend on the migration regime.",
+    "links": [],
+    "source": "https://yanbinxu.com/research/",
+    "authors": "Yanbin (Tracy) Xu",
+    "status_source": "User clarification, 2 November 2026",
+    "sentence": "How much can faster rail connections change where people work when institutional barriers to migration remain?"
   },
   {
     "id": "market-opening",
     "title": "From Market Opening to Innovation: Effective Contestability in Digital Markets",
     "citation": "Job-market paper · September 2026.",
     "category": "Working Papers",
-    "area": "Digital Markets, Regulation, and Innovation",
-    "summary": "Opening a digital market can make entry viable without making innovation viable.\n\nWhy can a challenger enter a newly opened digital market yet remain unable to innovate? I develop a two-period stochastic general-equilibrium model that embeds a strategic game between a dominant platform and a potential rival, with endogenous entry and investment in incremental and disruptive innovation. The model distinguishes effective market access from inherited competitive advantages in quality, productivity, and innovation capability, identifying separate thresholds for commercially viable entry and sustained rival innovation.\n\nCalibrated to EU iOS app distribution following the Digital Markets Act, the model shows that observed access supports challenger entry but not innovation. Even full effective access is insufficient to induce rival innovation in the benchmark; stronger inherited capabilities or innovation efficiency can change that outcome. Greater access can also stimulate incumbent innovation despite lower profits, while welfare gains extend beyond the digital sector through downstream production linkages.\n\nThe central implication is that formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness.",
+    "area": "Market Access and Innovation",
+    "summary": "I develop a two-period stochastic general-equilibrium model that embeds a strategic game between a dominant platform and a potential rival, with endogenous entry and investment in incremental and disruptive innovation. The model distinguishes effective market access from inherited competitive advantages in quality, productivity, and innovation capability, identifying separate thresholds for commercially viable entry and sustained rival innovation.\n\nCalibrated to EU iOS app distribution following the Digital Markets Act, the model shows that observed access supports challenger entry but not innovation. Even full effective access is insufficient to induce rival innovation in the benchmark; stronger inherited capabilities or innovation efficiency can change that outcome. Greater access can also stimulate incumbent innovation despite lower profits, while welfare gains extend beyond the digital sector through downstream production linkages.\n\nThe central implication is that formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness.",
     "links": [
       {
         "label": "Paper (PDF)",
@@ -101,17 +172,17 @@
     },
     "authors": "Tracy Xu",
     "summary_emphasis": [
-      "Opening a digital market can make entry viable without making innovation viable.",
       "formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness."
     ],
-    "summary_open": true
+    "summary_open": true,
+    "sentence": "A rival can attract enough customers to enter a digital market and still lack the scale to invest profitably in innovation."
   },
   {
     "id": "contestability",
     "title": "Beyond Market Concentration: Measuring Contestability in Digital Markets",
     "citation": "With Zhiyang Cheng and Amr Yakout · Working paper, July 2026.",
     "category": "Working Papers",
-    "area": "Digital Markets, Regulation, and Innovation",
+    "area": "Market Access and Innovation",
     "summary": "Market concentration tells us which firms dominate a market, but not whether their positions can be challenged. This paper develops a multidimensional framework for measuring digital-market contestability as competitive opportunity rather than observed market structure or outcomes. It distinguishes De Jure Contestability, the legal protections supporting competitive challenges, from De Facto Contestability, the extent to which those opportunities operate in practice.\n\nThe framework examines user mobility, rival access and distribution, platform neutrality, and access to data and infrastructure. Its initial implementation includes 144 legal assessments across nine jurisdictions and market-level applications to Google Search, Apple iOS/App Store, and Google Android/Google Play. The analysis reveals substantial differences between formal regulatory protections and realized competitive opportunities, providing a framework for comparing regulatory regimes and evaluating implementation.",
     "links": [
       {
@@ -134,15 +205,16 @@
       "De Jure Contestability",
       "De Facto Contestability"
     ],
-    "summary_open": true
+    "summary_open": true,
+    "sentence": "We measure how rules governing distribution, switching, and access to data shape rivals’ ability to compete across jurisdictions."
   },
   {
     "id": "dma-review",
     "title": "Comments on the First Review of the Digital Markets Act",
     "citation": "Yale Tobin Center for Economic Policy · Policy research, 2026.",
     "category": "Policy Research and Reports",
-    "area": "Digital Markets, Regulation, and Innovation",
-    "summary": "How can the Digital Markets Act turn formal obligations into effective competitive opportunities? This joint policy submission reviews implementation and enforcement and proposes reforms to compliance reporting, independent benchmarking, and performance indicators. It also examines messaging interoperability and the potential application of the DMA to artificial intelligence. The recommendations focus on making compliance independently assessable and strengthening implementation; they are policy proposals, not estimates of the regulation’s causal effects.",
+    "area": "Market Access and Innovation",
+    "summary": "This joint policy submission reviews implementation and enforcement and proposes reforms to compliance reporting, independent benchmarking, and performance indicators. It also examines messaging interoperability and the potential application of the DMA to artificial intelligence. The recommendations focus on making compliance independently assessable and strengthening implementation; they are policy proposals, not estimates of the regulation’s causal effects.",
     "links": [
       {
         "label": "Report (PDF)",
@@ -150,15 +222,16 @@
       }
     ],
     "source": "https://yanbinxu.com/research/",
-    "authors": "Fiona Scott Morton, Alissa Cooper, Jacques Crémer, Amelia Fletcher, Paul Heidhues, Giorgio Monti, Rupprecht Podszun, Alexandre de Streel, and Tracy Xu"
+    "authors": "Fiona Scott Morton, Alissa Cooper, Jacques Crémer, Amelia Fletcher, Paul Heidhues, Giorgio Monti, Rupprecht Podszun, Alexandre de Streel, and Tracy Xu",
+    "sentence": "We examine how implementation of the EU’s Digital Markets Act affects the ability of rivals to challenge established platforms."
   },
   {
     "id": "google-search",
     "title": "Designing the Technical Committee for the United States v. Google Search Antitrust Remedy: A Blueprint for Effective Implementation",
     "citation": "Knight–Georgetown Institute · Policy report, April 2026.",
     "category": "Policy Research and Reports",
-    "area": "Digital Markets, Regulation, and Innovation",
-    "summary": "This report proposes an institutional design for overseeing remedy implementation in United States v. Google LLC. Drawing on the Microsoft remedy and recent regulatory experience, it sets out technical access, authority, and monitoring procedures to address information asymmetries and support effective enforcement.",
+    "area": "Market Access and Innovation",
+    "summary": "Drawing on the Microsoft remedy and recent regulatory experience, it sets out technical access, authority, and monitoring procedures to address information asymmetries and support effective enforcement.",
     "links": [
       {
         "label": "Report (PDF)",
@@ -166,76 +239,18 @@
       }
     ],
     "source": "https://yanbinxu.com/research/",
-    "authors": "Contributors: Zander Arnao, Felix Chen, Alissa Cooper, Timothy Cowen, Joseph Jerome, Michael Kraver, Karina Montoya, Tracy Xu, and Sophia Yakhno"
-  },
-  {
-    "id": "migration",
-    "title": "Internal Migration Restrictions, Aggregate Productivity, and Spatial Growth",
-    "citation": "Working paper · Razin Prize (2025).",
-    "category": "Working Papers",
-    "area": "Mobility and Spatial Growth",
-    "summary": "How do institutional barriers to migration affect long-run economic growth? I develop a dynamic spatial general-equilibrium model that distinguishes China's hukou-related migration restrictions from conventional geographic mobility costs. The framework incorporates endogenous agglomeration-driven productivity and local amenities shaped by congestion and rent-financed public investment.\n\nCalibrated to Chinese prefecture-level data, the model shows how migration restrictions impede labor reallocation toward more productive regions and weaken long-run productivity growth. Counterfactual simulations suggest that full reform could raise consumption-equivalent welfare by approximately 53% over a century, although the gains vary considerably across regions and reform designs.\n\nThe central contribution is to demonstrate how institutional migration barriers affect not only the current allocation of labor but also the long-run evolution of productivity, public investment, and spatial inequality.",
-    "links": [
-      {
-        "label": "Paper (PDF)",
-        "url": "files/migration.pdf"
-      }
-    ],
-    "source": "https://yanbinxu.com/research/",
-    "figure": {
-      "path": "assets/migration.png",
-      "alt": "Figure: Who moves and who benefits? Simulated effects of hukou reform after 100 years",
-      "caption": "Figure: Who moves and who benefits? Simulated effects of hukou reform after 100 years"
-    },
-    "authors": "Yanbin Tracy Xu",
-    "summary_emphasis": [],
-    "summary_open": true
-  },
-  {
-    "id": "high-speed-rail",
-    "title": "High-Speed Rail: Impacts on Mobility Costs and Spatial Reallocation",
-    "citation": "Work in progress.",
-    "category": "Work in Progress",
-    "area": "Mobility and Spatial Growth",
-    "summary": "This project extends my spatial framework to study how reductions in transportation costs interact with institutional migration frictions. It examines how high-speed rail changes regional specialization, labor allocation, and productivity—and how those effects depend on the migration regime.",
-    "links": [],
-    "source": "https://yanbinxu.com/research/",
-    "authors": "Yanbin (Tracy) Xu",
-    "status_source": "User clarification, 2 November 2026"
-  },
-  {
-    "id": "digital-skills",
-    "title": "Digital Skills and Labor Market Demand in Central Asia",
-    "citation": "Work in progress.",
-    "category": "Work in Progress",
-    "area": "Human Capital and Digital Transformation",
-    "summary": "This project examines how digital competencies relate to employment, wage premia, and skills mismatch in Central Asia, using employer surveys, wage data, and skills assessments.",
-    "links": [],
-    "source": "https://yanbinxu.com/research/",
-    "authors": "Yanbin (Tracy) Xu",
-    "status_source": "User clarification, 2 November 2026"
-  },
-  {
-    "id": "ds4ll",
-    "title": "Digital Skills for Lifelong Learning (DS4LL), Kyrgyzstan",
-    "citation": "Work in progress.",
-    "category": "Work in Progress",
-    "area": "Human Capital and Digital Transformation",
-    "summary": "An impact evaluation of digital skills training and competency development across approximately 300 secondary schools in Kyrgyzstan. The project combines student and teacher assessments with implementation data to study learning and institutional capacity. The associated World Bank policy research report is pending final institutional approval.",
-    "links": [],
-    "source": "https://yanbinxu.com/research/",
-    "authors": "Yanbin (Tracy) Xu",
-    "status_source": "User clarification, 2 November 2026"
+    "authors": "Contributors: Zander Arnao, Felix Chen, Alissa Cooper, Timothy Cowen, Joseph Jerome, Michael Kraver, Karina Montoya, Tracy Xu, and Sophia Yakhno",
+    "sentence": "This report examines the technical expertise, information, and authority needed to monitor compliance with the US Google Search remedy."
   },
   {
     "id": "ai-economics",
-    "title": "The Economics of Artificial Intelligence: Market Structure, Innovation, and Welfare",
+    "title": "AI, international trade, and economic catch-up",
     "authors": "Yanbin (Tracy) Xu",
     "category": "Work in Progress",
-    "area": "Digital Markets, Regulation, and Innovation",
+    "area": "Research in development",
     "citation": "Research in development.",
-    "summary": "Developing economic frameworks to study how AI market structure, access to key inputs, and firms’ capabilities affect competition, innovation incentives, and welfare.",
+    "summary": "My work on electricity asks why access can expand faster than use. My work on competition asks when access to customers makes investment worthwhile. These questions come together in my research on AI and international trade.\n\nConsider a firm that provides business services to foreign clients. AI could help its employees take on more specialized work. Those same clients could also use AI to bring routine tasks back in-house. If firms learn by serving export markets, losing early contracts could make it harder to develop expertise.\n\nI’m investigating when these forces narrow productivity gaps between countries and how the gains are divided among workers, exporting firms, and technology suppliers.",
     "links": [],
-    "source": "User-supplied September 2026 CV"
+    "source": "Yanbin Xu website editorial brief, December 2026"
   }
 ]

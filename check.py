@@ -2,13 +2,16 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-import json
+import json, re
+from html import unescape
 root=Path(__file__).resolve().parent/'dist'
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.links=[];self.ids=set();self.h1=0
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if 'id' in a:self.ids.add(a['id'])
+  if 'id' in a:
+   assert a['id'] not in self.ids, a['id']
+   self.ids.add(a['id'])
   if tag=='h1':self.h1+=1
   if tag in ('a','img','link'):
    u=a.get('href',a.get('src'))
@@ -28,8 +31,58 @@ for f,p in pages.items():
   checked+=1
 pdfs=list(root.rglob('*.pdf'))
 for f in pdfs:assert f.read_bytes().startswith(b'%PDF-'),f
-papers=json.loads((root.parent/'papers.json').read_text())
+records=json.loads((root.parent/'papers.json').read_text())
+hidden=[q for q in records if not q.get('visible',True)]
+assert [q['id'] for q in hidden]==['digital-skills']
+papers=[q for q in records if q.get('visible',True)]
+for file in root.rglob('*'):
+ if file.suffix in {'.html','.json','.xml','.js','.txt'}:
+  text=file.read_text()
+  assert all(q['id'] not in text and q['title'] not in text for q in hidden),file
 research=(root/'research/index.html').read_text()
 for p in papers:assert f'id="{p["id"]}"' in research
-assert len(papers)==11
-print(f'PASS: {len(pages)} pages, {checked} internal links/assets, {len(pdfs)} PDFs, all 11 research entries.')
+assert len(papers)==10
+assert 'productivity growth and uneven economic development' in research
+assert 'comparative advantage, international specialization' in research
+home=(root/'index.html').read_text()
+for file in pages:
+ html=file.read_text()
+ assert html.count('<footer>')==1 and html.count('mailto:')==1,file
+assert re.findall(r'<h3><a href="research/#([^"]+)"',home)==['market-opening','migration','electricity']
+assert 'research/#ai-economics' in home
+assert re.findall(r'<article [^>]*id="([^"]+)"',research)==[
+ 'ai-economics','electricity','ds4ll','classroom','migration',
+ 'high-speed-rail','market-opening','contestability','dma-review','google-search']
+assert research.count('<figure')==5 and research.count('>Research summary</summary>')==9
+assert [q['id'] for q in papers if 'Job-market paper' in q['citation']]==['market-opening']
+assert home.count('Job-market paper')==research.count('Job-market paper')==1
+assert all(f'id="{key}"' in research for key in ('technology','spatial','innovation'))
+index=research.split('<section id="status">')[1]
+for key,category in [('publications','Peer-Reviewed Publications'),('working-papers','Working Papers'),
+                     ('policy','Policy Research and Reports'),('work-in-progress','Work in Progress')]:
+ block=index.split(f'<h3 id="{key}">{category}</h3>')[1].split('</ul>')[0]
+ assert sorted(re.findall(r'href="#([^"]+)"',block))==sorted(q['id'] for q in papers if q['category']==category)
+report=next(q for q in papers if q['id']=='ds4ll')
+assert report['category']=='Policy Research and Reports' and '212 schools' in report['summary']
+assert 'pending' not in research.lower() and '300 secondary schools' not in research
+assert 'World Bank report, 2026.' in research and index.count('href="#ds4ll"')==1
+expected={
+ 'electricity':'with Moussa P. Blimpo and Agnieszka Postepska',
+ 'contestability':'with Zhiyang Cheng and Amr Yakout',
+ 'ds4ll':'with Saurav Dev Bhatta and Gulmira Sultanova',
+}
+for page in (home,research):
+ for card in re.findall(r'<article (.*?)</article>',page,re.S):
+  key=re.search(r'(?:id="|href="research/#)([^"]+)',card)[1]
+  record=next(q for q in papers if q['id']==key)
+  role='contributor' if key=='google-search' else 'author'
+  names=re.findall(f'<meta itemprop="{role}" content="([^"]+)">',card)
+  assert list(map(unescape,names))==record['authors'].removeprefix('Contributors: ').replace(', and ', ', ').split(', ')
+  visible=unescape(re.sub('<[^>]+>','',card))
+  lines=re.findall(r'<p class="authors">(.*?)</p>',card)
+  assert len(lines)==int(len(names)>1),key
+  if key in expected:assert lines==[expected[key]]
+  if lines:assert lines[0].startswith('Other contributors: ' if key=='google-search' else 'with ')
+  for name in names:
+   assert visible.count(unescape(name))==(0 if name.endswith(' Xu') else 1),key
+print(f'PASS: {len(pages)} pages, {checked} internal links/assets, {len(pdfs)} PDFs, 9 studies/reports and 1 agenda.')
