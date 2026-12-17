@@ -151,7 +151,7 @@
     "title": "From Market Opening to Innovation: Effective Contestability in Digital Markets",
     "citation": "Job-market paper · September 2026.",
     "category": "Working Papers",
-    "area": "Market Access and Innovation",
+    "area": "Market Structure, Competition, and Innovation",
     "summary": "I develop a two-period stochastic general-equilibrium model that embeds a strategic game between a dominant platform and a potential rival, with endogenous entry and investment in incremental and disruptive innovation. The model distinguishes effective market access from inherited competitive advantages in quality, productivity, and innovation capability, identifying separate thresholds for commercially viable entry and sustained rival innovation.\n\nCalibrated to EU iOS app distribution following the Digital Markets Act, the model shows that observed access supports challenger entry but not innovation. Even full effective access is insufficient to induce rival innovation in the benchmark; stronger inherited capabilities or innovation efficiency can change that outcome. Greater access can also stimulate incumbent innovation despite lower profits, while welfare gains extend beyond the digital sector through downstream production linkages.\n\nThe central implication is that formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness.",
     "links": [
       {
@@ -182,7 +182,7 @@
     "title": "Beyond Market Concentration: Measuring Contestability in Digital Markets",
     "citation": "With Zhiyang Cheng and Amr Yakout · Working paper, July 2026.",
     "category": "Working Papers",
-    "area": "Market Access and Innovation",
+    "area": "Market Structure, Competition, and Innovation",
     "summary": "Market concentration tells us which firms dominate a market, but not whether their positions can be challenged. This paper develops a multidimensional framework for measuring digital-market contestability as competitive opportunity rather than observed market structure or outcomes. It distinguishes De Jure Contestability, the legal protections supporting competitive challenges, from De Facto Contestability, the extent to which those opportunities operate in practice.\n\nThe framework examines user mobility, rival access and distribution, platform neutrality, and access to data and infrastructure. Its initial implementation includes 144 legal assessments across nine jurisdictions and market-level applications to Google Search, Apple iOS/App Store, and Google Android/Google Play. The analysis reveals substantial differences between formal regulatory protections and realized competitive opportunities, providing a framework for comparing regulatory regimes and evaluating implementation.",
     "links": [
       {
@@ -213,7 +213,7 @@
     "title": "Comments on the First Review of the Digital Markets Act",
     "citation": "Yale Tobin Center for Economic Policy · Policy research, 2026.",
     "category": "Policy Research and Reports",
-    "area": "Market Access and Innovation",
+    "area": "Market Structure, Competition, and Innovation",
     "summary": "This joint policy submission reviews implementation and enforcement and proposes reforms to compliance reporting, independent benchmarking, and performance indicators. It also examines messaging interoperability and the potential application of the DMA to artificial intelligence. The recommendations focus on making compliance independently assessable and strengthening implementation; they are policy proposals, not estimates of the regulation’s causal effects.",
     "links": [
       {
@@ -230,7 +230,7 @@
     "title": "Designing the Technical Committee for the United States v. Google Search Antitrust Remedy: A Blueprint for Effective Implementation",
     "citation": "Knight–Georgetown Institute · Policy report, April 2026.",
     "category": "Policy Research and Reports",
-    "area": "Market Access and Innovation",
+    "area": "Market Structure, Competition, and Innovation",
     "summary": "Drawing on the Microsoft remedy and recent regulatory experience, it sets out technical access, authority, and monitoring procedures to address information asymmetries and support effective enforcement.",
     "links": [
       {
@@ -244,13 +244,16 @@
   },
   {
     "id": "ai-economics",
-    "title": "AI, international trade, and economic catch-up",
+    "title": "AI, International Trade, and Economic Development",
     "authors": "Yanbin (Tracy) Xu",
     "category": "Work in Progress",
     "area": "Research in development",
     "citation": "Research in development.",
-    "summary": "My work on electricity asks why access can expand faster than use. My work on competition asks when access to customers makes investment worthwhile. These questions come together in my research on AI and international trade.\n\nConsider a firm that provides business services to foreign clients. AI could help its employees take on more specialized work. Those same clients could also use AI to bring routine tasks back in-house. If firms learn by serving export markets, losing early contracts could make it harder to develop expertise.\n\nI’m investigating when these forces narrow productivity gaps between countries and how the gains are divided among workers, exporting firms, and technology suppliers.",
+    "summary": "Consider a firm that provides business services to foreign clients. AI could help its employees take on more specialized work. Those same clients could also use AI to bring routine tasks back in-house. If firms learn by serving export markets, losing early contracts could make it harder to develop expertise.\n\nI’m investigating when these forces narrow productivity gaps between countries and how the gains are divided among workers, exporting firms, and technology suppliers.",
     "links": [],
-    "source": "Yanbin Xu website editorial brief, December 2026"
+    "source": "Yanbin Xu website editorial brief, December 2026, revised research themes",
+    "label": "AI, Trade & Development",
+    "topics": "Comparative advantage · Services trade · Economic catch-up",
+    "question": "How will artificial intelligence reshape comparative advantage and the prospects for economic convergence?"
   }
 ]

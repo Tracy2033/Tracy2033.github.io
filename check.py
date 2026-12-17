@@ -57,6 +57,18 @@ assert research.count('<figure')==5 and research.count('>Research summary</summa
 assert [q['id'] for q in papers if 'Job-market paper' in q['citation']]==['market-opening']
 assert home.count('Job-market paper')==research.count('Job-market paper')==1
 assert all(f'id="{key}"' in research for key in ('technology','spatial','innovation'))
+sidebar=research.split('<aside class="section-nav"',1)[1].split('</aside>',1)[0]
+assert [(key,unescape(text)) for key,text in re.findall(r'<a href="#([^"]+)">([^<]+)</a>',sidebar)]==[
+ ('ai-economics','AI, Trade & Development'),('technology','Technology & Human Capital'),
+ ('spatial','Spatial Economics & Growth'),('innovation','Competition & Innovation'),
+ ('publications','Publications'),('working-papers','Working Papers'),
+ ('policy','Policy Research & Reports'),('work-in-progress','Work in Progress')]
+assert re.findall(r'<h2 class="group-heading"[^>]*>(.*?)</h2>',research)==[
+ 'AI, International Trade, and Economic Development','Technology Diffusion and Human Capital',
+ 'Labor Mobility and Spatial Growth','Market Structure, Competition, and Innovation']
+assert research.count('<p class="topics">')==4
+assert len(re.findall(r'<p class="question"><em>[^<]+[?]</em></p>',research))==4
+assert 'My work on electricity asks' not in research and 'Consider a firm' in research
 index=research.split('<section id="status">')[1]
 for key,category in [('publications','Peer-Reviewed Publications'),('working-papers','Working Papers'),
                      ('policy','Policy Research and Reports'),('work-in-progress','Work in Progress')]:

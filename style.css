@@ -11,11 +11,17 @@
 
 .finding{margin-bottom:10px}
 .selected h3 a:hover,.section-nav a:hover{text-decoration:underline}
-.agenda{border-top:2px solid var(--blue);padding:24px 0 28px;scroll-margin-top:22px}
-.agenda .eyebrow{margin-bottom:8px}
-.agenda h2{font-size:clamp(26px,3vw,32px);margin-bottom:18px}
-.question{font:italic 20px/1.45 var(--serif);color:var(--blue);margin:18px 0 0}
-.section-nav a:last-child{border-top:1px solid var(--line);padding-top:14px}
+.topics{font-size:14px;color:var(--muted);line-height:1.55;margin:13px 0 10px}
+.question{font:20px/1.45 var(--serif);color:var(--blue);margin:0}
+.agenda .meta{margin:18px 0 10px}
+.section-nav a{margin:0;padding:6px 0;line-height:1.45}
+.section-nav .eyebrow{margin-bottom:6px}
+.theme-links a{font-weight:600}
+.status-links{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.status-links a,.status-links .eyebrow{color:var(--muted);font-size:13px}
+.status-links .eyebrow{font-size:10px}
+.research-group:target .group-heading,#status h3:target{border-left:3px solid var(--blue)}
+#status h3:target{padding-left:10px}
 #status{font-size:15px}
 #status h3{margin:28px 0 8px;scroll-margin-top:25px}
 #status ul{padding-left:20px;margin:0}
@@ -23,7 +29,13 @@
 main{overflow-wrap:anywhere}
 @media(max-width:760px){
  .research-layout,.contact-grid{display:block}
- .section-nav{position:static;display:flex;flex-wrap:wrap;gap:8px 18px;border:0;padding:0 0 24px}
- .section-nav .eyebrow{width:100%;margin:0}
- .section-nav a,.section-nav a:last-child{margin:0;border:0;padding:0}
+ .section-nav{position:static;display:block;border:0;padding:0 0 28px}
+ .section-nav>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ .section-nav .eyebrow{grid-column:1/-1}
+ .section-nav a{display:flex;align-items:center;min-height:40px;font-size:13px;text-wrap:balance}
+ .status-links{margin-top:12px;padding-top:14px}
+ .question{font-size:19px}
+ .topics{font-size:13px}
 }
+@media(min-width:901px){.research-layout{grid-template-columns:245px minmax(0,1fr)}}
+@media(max-height:560px){.section-nav{position:static}}

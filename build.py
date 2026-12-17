@@ -64,15 +64,27 @@ groups=['Peer-Reviewed Publications','Working Papers','Policy Research and Repor
 ids=['publications','working-papers','policy','work-in-progress']
 research=heading('Research',p['research_intro'])
 agenda=by_id['ai-economics']
-research+='<div class="research-layout"><aside class="section-nav" aria-label="Research sections"><p class="eyebrow">Research themes</p>'
-for theme,label in zip(p['themes'],['Technology diffusion','Labor mobility','Market access']):
- research+=f'<a href="#{theme["id"]}">{label}</a>'
-research+='<a href="#status">Browse by status ↓</a></aside><div>'
-research+=f'<article id="ai-economics" class="agenda" itemscope itemtype="https://schema.org/CreativeWork"><p class="eyebrow">{e(agenda["citation"].rstrip("."))}</p><h2 itemprop="name">{e(agenda["title"])}</h2>'
+def section_links(title,links,cls):
+ anchors=''.join(f'<a href="#{key}">{e(label)}</a>' for key,label in links)
+ return f'<div class="{cls}"><p class="eyebrow">{title}</p>{anchors}</div>'
+
+def theme_heading(theme):
+ prop=' itemprop="name"' if theme['id']=='ai-economics' else ''
+ return (f'<h2 class="group-heading"{prop}>{e(theme["title"])}</h2>'
+         f'<p class="topics">{e(theme["topics"])}</p>'
+         f'<p class="question"><em>{e(theme["question"])}</em></p>')
+
+research+='<div class="research-layout"><aside class="section-nav" role="navigation" aria-label="Research sections">'
+research+=section_links('Research themes',[(t['id'],t['label']) for t in [agenda]+p['themes']],'theme-links')
+research+=section_links('Browse by status',zip(ids,['Publications','Working Papers','Policy Research & Reports','Work in Progress']),'status-links')
+research+='</aside><div>'
+research+='<article id="ai-economics" class="agenda research-group" itemscope itemtype="https://schema.org/CreativeWork">'
+research+=theme_heading(agenda)
+research+=f'<p class="meta">{e(agenda["citation"])}</p>'
 research+=''.join('<p>'+e(t)+'</p>' for t in agenda['summary'].split('\n\n'))
 research+=f'{project_credits(agenda)}</article>'
 for theme in p['themes']:
- research+=f'<section class="research-group" id="{theme["id"]}"><h2 class="group-heading">{e(theme["title"])}</h2><p class="question">{e(theme["question"])}</p>'
+ research+=f'<section class="research-group" id="{theme["id"]}">{theme_heading(theme)}'
  for q in [x for x in papers if x['area']==theme['title']]:
   research+=f'<article class="paper" id="{q["id"]}" itemscope itemtype="https://schema.org/CreativeWork"><h3 itemprop="name">{e(q["title"])}</h3><p class="finding">{e(q["sentence"])}</p>'
   research+=project_meta(q)

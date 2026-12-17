@@ -90,17 +90,23 @@
     {
       "id": "technology",
       "title": "Technology Diffusion and Human Capital",
-      "question": "What determines whether households, schools, and workers can put new technologies to productive use?"
+      "question": "What determines whether households, schools, and workers can put new technologies to productive use?",
+      "label": "Technology & Human Capital",
+      "topics": "Electricity adoption · Education technology · Digital skills"
     },
     {
       "id": "spatial",
       "title": "Labor Mobility and Spatial Growth",
-      "question": "When economic opportunities shift across regions, how much does workers’ ability to move matter for growth?"
+      "question": "When economic opportunities shift across regions, how much does workers’ ability to move matter for growth?",
+      "label": "Spatial Economics & Growth",
+      "topics": "Migration policy · Transportation infrastructure · Regional development"
     },
     {
       "id": "innovation",
-      "title": "Market Access and Innovation",
-      "question": "When does market access give firms enough customers to justify investing in innovation?"
+      "title": "Market Structure, Competition, and Innovation",
+      "question": "How do market structure and competition policy shape the dynamics of innovation and economic growth?",
+      "label": "Competition & Innovation",
+      "topics": "Digital platforms · Competition policy · Regulatory design · Firm innovation"
     }
   ]
 }
