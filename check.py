@@ -74,6 +74,11 @@ for key,category in [('publications','Peer-Reviewed Publications'),('working-pap
                      ('policy','Policy Research and Reports'),('work-in-progress','Work in Progress')]:
  block=index.split(f'<h3 id="{key}">{category}</h3>')[1].split('</ul>')[0]
  assert sorted(re.findall(r'href="#([^"]+)"',block))==sorted(q['id'] for q in papers if q['category']==category)
+for q in papers:
+ links=q['links']
+ if not any(a['url'].endswith('.pdf') for a in links):continue
+ label='Report (PDF)' if q['category']=='Policy Research and Reports' else 'Paper (PDF)'
+ assert links[0]['url'].endswith('.pdf') and links[0]['label']==label,q['id']
 report=next(q for q in papers if q['id']=='ds4ll')
 assert report['category']=='Policy Research and Reports' and '212 schools' in report['summary']
 assert 'pending' not in research.lower() and '300 secondary schools' not in research

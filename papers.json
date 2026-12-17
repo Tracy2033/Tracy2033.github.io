@@ -10,6 +10,10 @@
       {
         "label": "Paper (PDF)",
         "url": "files/electricity.pdf"
+      },
+      {
+        "label": "Journal article",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0305750X20301285"
       }
     ],
     "source": "https://yanbinxu.com/research/",
@@ -46,12 +50,12 @@
     "summary": "In a randomized trial across 212 schools in the Kyrgyz Republic, we evaluated training for informatics teachers. We compared teachers’ self-assessments with standardized digital skills assessments of more than 4,000 students in grades 5–7. The report examines how classroom time, connectivity, and access to devices may affect students’ opportunities to practice.",
     "links": [
       {
-        "label": "World Bank report",
-        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453"
+        "label": "Report (PDF)",
+        "url": "https://documents.worldbank.org/curated/en/099100112142633453/pdf/IDU-37441a1b-47e2-4b9f-9a06-e7a83ad1ba6e.pdf"
       },
       {
-        "label": "Report PDF",
-        "url": "https://documents.worldbank.org/curated/en/099100112142633453/pdf/IDU-37441a1b-47e2-4b9f-9a06-e7a83ad1ba6e.pdf"
+        "label": "World Bank publication",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453"
       }
     ],
     "source": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099100112142633453",
@@ -70,6 +74,10 @@
       {
         "label": "Paper (PDF)",
         "url": "files/classroom.pdf"
+      },
+      {
+        "label": "World Bank publication",
+        "url": "https://openknowledge.worldbank.org/entities/publication/4e22c708-0b89-5e93-bc05-c362e92d026e"
       }
     ],
     "source": "https://yanbinxu.com/research/",
@@ -211,7 +219,7 @@
   {
     "id": "dma-review",
     "title": "Comments on the First Review of the Digital Markets Act",
-    "citation": "Yale Tobin Center for Economic Policy · Policy research, 2026.",
+    "citation": "Yale Tobin Center for Economic Policy · Policy research, February 2026.",
     "category": "Policy Research and Reports",
     "area": "Market Structure, Competition, and Innovation",
     "summary": "This joint policy submission reviews implementation and enforcement and proposes reforms to compliance reporting, independent benchmarking, and performance indicators. It also examines messaging interoperability and the potential application of the DMA to artificial intelligence. The recommendations focus on making compliance independently assessable and strengthening implementation; they are policy proposals, not estimates of the regulation’s causal effects.",
@@ -219,6 +227,10 @@
       {
         "label": "Report (PDF)",
         "url": "files/dma-review.pdf"
+      },
+      {
+        "label": "Yale Tobin Center",
+        "url": "https://tobin.yale.edu/research/comments-first-review-digital-markets-act"
       }
     ],
     "source": "https://yanbinxu.com/research/",
@@ -236,6 +248,10 @@
       {
         "label": "Report (PDF)",
         "url": "files/google-search.pdf"
+      },
+      {
+        "label": "Knight–Georgetown Institute",
+        "url": "https://kgi.georgetown.edu/research-and-commentary/google-search-technical-committee-blueprint/"
       }
     ],
     "source": "https://yanbinxu.com/research/",
