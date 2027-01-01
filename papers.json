@@ -204,9 +204,10 @@
     "figures": [
       {
         "title": "Figure 1 — From commercial to dynamic contestability",
-        "path": "assets/market-opening-regimes.svg",
+        "path": "assets/market-opening-regimes.png",
+        "full_width": true,
         "alt": "As inherited gaps narrow, both access thresholds fall. The entry threshold lies below the innovation threshold, leaving a region where the rival enters without innovating.",
-        "caption": "At observed access (0.47), the rival can enter. Innovation becomes profitable once the rival closes more than 22.62% of each inherited quality and productivity gap. Adapted from Figure 4, p. 31."
+        "caption": "At observed access (0.47), the rival can enter. Innovation becomes profitable once the rival closes more than 22.62% of each inherited quality and productivity gap. Source: Figure 4, p. 31. Select the map to view it at full resolution."
       },
       {
         "title": "Figure 2 — Why rival innovation matters for the wider economy",

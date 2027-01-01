@@ -114,7 +114,8 @@ for theme in p['themes']:
    research+=f'<details><summary>Key findings</summary><ul>{items}</ul></details>'
   for fig in q.get('figures',[]):
    src='../'+e(fig['path'])
-   research+=f'<details><summary>{e(fig["title"])}</summary><figure><a href="{src}"><img style="width:100%;max-width:520px;height:auto" src="{src}" alt="{e(fig["alt"])}"></a><figcaption style="font-size:14px">{e(fig["caption"])}</figcaption></figure></details>'
+   max_width='100%' if fig.get('full_width') else '520px'
+   research+=f'<details><summary>{e(fig["title"])}</summary><figure><a href="{src}"><img style="width:100%;max-width:{max_width};height:auto" src="{src}" alt="{e(fig["alt"])}"></a><figcaption style="font-size:14px">{e(fig["caption"])}</figcaption></figure></details>'
   if q.get('figure'):
    f=q['figure'];caption=(e(f['caption_intro'])+'<br><br>' if f.get('caption_intro') else '')+e(f['caption']);research+=f'<details><summary>View research figure</summary><figure><img loading="lazy" src="../{e(f["path"])}" alt="{e(f["alt"])}"><figcaption>{caption}</figcaption></figure></details>'
   research+='</article>'
