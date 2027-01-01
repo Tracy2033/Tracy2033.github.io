@@ -157,14 +157,18 @@
   {
     "id": "market-opening",
     "title": "From Market Opening to Innovation: Effective Contestability in Digital Markets",
-    "citation": "Job-market paper · September 2026.",
+    "citation": "Job-market paper · Revised December 2026.",
     "category": "Working Papers",
     "area": "Market Structure, Competition, and Innovation",
-    "summary": "I develop a two-period stochastic general-equilibrium model that embeds a strategic game between a dominant platform and a potential rival, with endogenous entry and investment in incremental and disruptive innovation. The model distinguishes effective market access from inherited competitive advantages in quality, productivity, and innovation capability, identifying separate thresholds for commercially viable entry and sustained rival innovation.\n\nCalibrated to EU iOS app distribution following the Digital Markets Act, the model shows that observed access supports challenger entry but not innovation. Even full effective access is insufficient to induce rival innovation in the benchmark; stronger inherited capabilities or innovation efficiency can change that outcome. Greater access can also stimulate incumbent innovation despite lower profits, while welfare gains extend beyond the digital sector through downstream production linkages.\n\nThe central implication is that formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness.",
+    "summary": "This paper develops a stochastic general-equilibrium model to examine how effective market access and inherited firm capabilities jointly determine commercial and dynamic contestability in digital markets. It establishes why commercially viable entry does not necessarily induce rival innovation, and why greater competition can stimulate incumbent innovation despite declining profits. A quantitative application to EU mobile app distribution illustrates how these competitive dynamics affect productivity, output, and welfare beyond the regulated market. The findings highlight the importance of evaluating market opening as a competitive process rather than solely through observed market structure.",
     "links": [
       {
-        "label": "Paper (PDF)",
+        "label": "Working Paper",
         "url": "files/market-opening.pdf"
+      },
+      {
+        "label": "Online Appendix",
+        "url": "files/market-opening-appendix.pdf"
       },
       {
         "label": "Supplementary presentation",
@@ -172,18 +176,45 @@
       }
     ],
     "source": "https://yanbinxu.com/research/",
-    "figure": {
-      "path": "assets/market-opening.png",
-      "alt": "Entry and innovation thresholds fall as inherited rival quality and productivity gaps close. At 22.62% gap closure, the innovation threshold reaches observed access of 0.47.",
-      "caption": "Figure 7, September 2026 draft: entry and innovation regimes along the less-disadvantaged rival path. Closing 22.62% of each inherited quality and productivity gap brings the innovation threshold to observed effective access (κ = 0.47). Slightly greater gap closure supports positive rival innovation. Source: paper, p. 44 .",
-      "caption_intro": "Market opening can support rival entry before it supports innovation. Closing inherited quality and productivity gaps lowers the effective-access threshold required for rival innovation."
-    },
     "authors": "Tracy Xu",
-    "summary_emphasis": [
-      "formal market opening, commercial viability, and dynamic contestability are distinct tests of competition policy effectiveness."
-    ],
     "summary_open": true,
-    "sentence": "A rival can attract enough customers to enter a digital market and still lack the scale to invest profitably in innovation."
+    "sentence": "A rival can attract enough customers to enter a digital market and still lack the scale to invest profitably in innovation.",
+    "findings": [
+      [
+        "Commercial versus dynamic contestability",
+        "A rival can earn enough to enter the market while the expected returns to innovation remain too low to justify investing."
+      ],
+      [
+        "Inherited competitive conditions",
+        "Even full access can leave a rival at a disadvantage in product quality and productivity."
+      ],
+      [
+        "Competition and innovation",
+        "As competition reduces incumbent profits, it can also strengthen the incentive to innovate."
+      ],
+      [
+        "Macroeconomic consequences",
+        "In the calibration, entry alone raises productivity, output, and domestic welfare. Rival innovation can increase all three gains."
+      ],
+      [
+        "Competition as a process",
+        "Similar market shares can conceal different incentives to innovate and different prospects for future competition."
+      ]
+    ],
+    "figures": [
+      {
+        "title": "Figure 1 — From commercial to dynamic contestability",
+        "path": "assets/market-opening-regimes.svg",
+        "alt": "As inherited gaps narrow, both access thresholds fall. The entry threshold lies below the innovation threshold, leaving a region where the rival enters without innovating.",
+        "caption": "At observed access (0.47), the rival can enter. Innovation becomes profitable once the rival closes more than 22.62% of each inherited quality and productivity gap. Adapted from Figure 4, p. 31."
+      },
+      {
+        "title": "Figure 2 — Why rival innovation matters for the wider economy",
+        "path": "assets/market-opening-effects.svg",
+        "alt": "With a higher-capacity rival, innovation raises gains in non-digital labor productivity from 0.808% to 1.362%, real value added from 0.549% to 1.251%, and domestic welfare from 0.423% to 0.735%. Gains also rise for the less disadvantaged rival.",
+        "caption": "At full access, allowing rival innovation increases all three gains. Each pair holds inherited conditions and model parameters fixed. Bars show changes from the same no-improvement baseline within each economy. Welfare is measured in consumption equivalents. Source: Table 3, p. 33."
+      }
+    ]
   },
   {
     "id": "contestability",

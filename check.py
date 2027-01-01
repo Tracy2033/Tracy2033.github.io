@@ -53,7 +53,7 @@ assert 'research/#ai-economics' in home
 assert re.findall(r'<article [^>]*id="([^"]+)"',research)==[
  'ai-economics','electricity','ds4ll','classroom','migration',
  'high-speed-rail','market-opening','contestability','dma-review','google-search']
-assert research.count('<figure')==5 and research.count('>Research summary</summary>')==9
+assert research.count('<figure')==6 and research.count('>Research summary</summary>')==9
 assert [q['id'] for q in papers if 'Job-market paper' in q['citation']]==['market-opening']
 assert home.count('Job-market paper')==research.count('Job-market paper')==1
 assert all(f'id="{key}"' in research for key in ('technology','spatial','innovation'))
@@ -77,6 +77,10 @@ for key,category in [('publications','Peer-Reviewed Publications'),('working-pap
 for q in papers:
  links=q['links']
  if not any(a['url'].endswith('.pdf') for a in links):continue
+ if q['id']=='market-opening':
+  assert [(a['label'],a['url']) for a in links[:2]]==[('Working Paper','files/market-opening.pdf'),('Online Appendix','files/market-opening-appendix.pdf')]
+  assert len(q['figures'])==2 and len(q['findings'])==5
+  continue
  label='Report (PDF)' if q['category']=='Policy Research and Reports' else 'Paper (PDF)'
  assert links[0]['url'].endswith('.pdf') and links[0]['label']==label,q['id']
 report=next(q for q in papers if q['id']=='ds4ll')
